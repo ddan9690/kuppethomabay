@@ -17,4 +17,6 @@ require __DIR__.'/../vendor/autoload.php';
 /** @var Application $app */
 $app = require_once __DIR__.'/../bootstrap/app.php';
 
+set_error_handler(static fn () => true, E_DEPRECATED | E_USER_DEPRECATED);
+
 $app->handleRequest(Request::capture());

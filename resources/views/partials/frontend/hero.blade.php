@@ -21,7 +21,7 @@
                 <h1 class="text-3xl md:text-5xl font-bold text-white mb-2 drop-shadow-lg" x-text="slide.title"></h1>
                 <p class="text-base md:text-xl mb-4 leading-relaxed text-white drop-shadow-md" x-text="slide.subtitle"></p>
                 <div class="flex flex-col md:flex-row gap-4">
-                    <a href="{{ url('/contact') }}"
+                    <a href="#"
                        class="bg-gold hover:bg-gold-dark text-white px-5 py-2 rounded font-semibold transition">
                         Get in Touch
                     </a>
