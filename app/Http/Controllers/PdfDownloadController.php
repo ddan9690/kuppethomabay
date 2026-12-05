@@ -8,6 +8,7 @@ use App\Models\ChronicIllnessInfo;
 use App\Models\FacilityExperience;
 use App\Models\Feedback;
 use App\Models\KnecReimbursementAnnouncement;
+use App\Models\TpdFeedback;
 use App\Models\YouthfulTeacher;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -108,5 +109,19 @@ class PdfDownloadController extends Controller
         $pdf->setPaper('a4', 'landscape');
 
         return $pdf->download('knec_reimbursements_' . $announcement->year . '_' . now()->format('Y-m-d') . '.pdf');
+    }
+
+    public function tpdFeedbackReports()
+    {
+        $feedbacks = TpdFeedback::with('subCounty')
+            ->latest()
+            ->get();
+
+        $pdf = Pdf::loadView(
+            'pages.backend.tpd.pdf',
+            compact('feedbacks')
+        );
+
+        return $pdf->download('tpd_feedback_reports_' . now()->format('Y-m-d') . '.pdf');
     }
 }

@@ -16,6 +16,7 @@ use App\Http\Controllers\NewsController;
 use App\Http\Controllers\OfficialsController;
 use App\Http\Controllers\PdfDownloadController;
 use App\Http\Controllers\SubCountyBbfRepController;
+use App\Http\Controllers\TpdFeedbackController;
 use App\Http\Controllers\YouthfulTeacherController;
 use Illuminate\Support\Facades\Route;
 
@@ -84,6 +85,9 @@ Route::post('/bbf/claims', [ClaimController::class, 'store'])->name('bbf.claims.
 
 Route::get('/KUPPET-Homabay-SHA-experience-report', [FacilityExperienceController::class, 'create'])->name('sha.facility_experience.create');
 Route::post('/KUPPET-Homabay-SHA-experience-report', [FacilityExperienceController::class, 'store'])->name('facility_experience.store');
+
+Route::get('/tpdfeedback', [TpdFeedbackController::class, 'create'])->name('tpd.feedback.create');
+Route::post('/tpdfeedback', [TpdFeedbackController::class, 'store'])->name('tpd.feedback.store');
 
 Route::middleware('guest')->group(function () {
     Route::get('login', [AuthController::class, 'showLoginForm'])->name('login');
@@ -174,5 +178,8 @@ Route::middleware(['auth', 'role:executive|organising-secretary|super-admin'])->
         Route::get('/sha-chronic-illness-reports/pdf', [PdfDownloadController::class, 'chronicIllnessReports'])->name('chronic-illness.pdf');
         Route::get('knec-reimbursements/announcements/{id}/pdf', [PdfDownloadController::class, 'knecReimbursementApplications'])
             ->name('knec-reimbursements.pdf');
+
+        Route::get('/tpd-feedback', [TpdFeedbackController::class, 'index'])->name('tpd-feedback.index');
+        Route::get('/tpd-feedback/pdf', [PdfDownloadController::class, 'tpdFeedbackReports'])->name('tpd-feedback.pdf');
     });
 });

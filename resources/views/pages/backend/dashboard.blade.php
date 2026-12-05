@@ -63,5 +63,23 @@
 
         </a>
 
+        {{-- TPD Feedback VIEW ONLY --}}
+        <a href="{{ route('tpd-feedback.index') }}"
+           class="bg-white rounded-lg shadow p-6 hover:shadow-lg transition border-l-4 border-green">
+
+            <h2 class="text-xl font-bold text-gray-800 mb-2">
+                TPD Feedback Reports
+            </h2>
+
+            <p class="text-gray-600">
+                View feedback submitted by teachers on Teacher Professional Development programs.
+            </p>
+
+            <div class="mt-4 text-green font-semibold">
+                View Reports →
+            </div>
+
+        </a>
+
     </div>
 @endsection
