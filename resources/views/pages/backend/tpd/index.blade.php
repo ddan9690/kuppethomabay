@@ -29,7 +29,7 @@
             <tbody class="divide-y divide-gray-200">
                 @forelse($feedbacks as $item)
                     <tr class="hover:bg-gray-50">
-                        <td class="px-4 py-3 text-gray-500 whitespace-nowrap">{{ $item->created_at->format('d-m-y') }}</td>
+                        <td class="px-4 py-3 text-gray-500 whitespace-nowrap">{{ $item->created_at->setTimezone('Africa/Nairobi')->format('d-m-y') }}</td>
                         <td class="px-4 py-3 font-medium text-gray-900">{{ $item->name }}</td>
                         <td class="px-4 py-3 text-gray-700">{{ $item->subCounty->name ?? 'N/A' }}</td>
                         <td class="px-4 py-3 text-gray-700 whitespace-pre-line">{{ $item->feedback }}</td>
