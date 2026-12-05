@@ -36,7 +36,6 @@
                        name="name"
                        x-model="form.name"
                        required
-                       placeholder="Enter your full name"
                        class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-green">
                 <p x-show="errors.name" x-text="errors.name?.[0]" class="text-sm text-red-600 mt-1"></p>
             </div>
@@ -69,7 +68,6 @@
                           rows="5"
                           x-model="form.feedback"
                           required
-                          placeholder="Share your feedback on TPD sessions, facilitators, scheduling, or challenges..."
                           class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-green"></textarea>
                 <p x-show="errors.feedback" x-text="errors.feedback?.[0]" class="text-sm text-red-600 mt-1"></p>
             </div>
