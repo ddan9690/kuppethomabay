@@ -8,28 +8,19 @@
     <div class="container mx-auto px-4 max-w-3xl">
 
         {{-- Heading --}}
-        <h2 class="text-2xl md:text-3xl font-bold text-green mb-4 text-center">
-            TPD Feedback Report
+        <h2 class="text-2xl md:text-3xl font-bold text-green mb-6 text-center">
+            KUPPET Homa Bay Branch Members’ Feedback Survey on the Proposed Teacher Professional Development (TPD) Programme
         </h2>
-
-        {{-- Intro --}}
-        <p class="mb-4 text-gray-700 text-center">
-            We value your experience with Teacher Professional Development (TPD) modules and sessions across Homa Bay County.
-        </p>
-
-        <p class="mb-6 text-gray-700 text-center">
-            Please share your feedback to help KUPPET Homa Bay follow up and improve training delivery for teachers.
-        </p>
 
         {{-- FORM --}}
         <form @submit.prevent="submitForm" class="space-y-5">
 
             @csrf
 
-            {{-- Full Name --}}
+            {{-- Name --}}
             <div>
                 <label for="name" class="block text-sm font-semibold text-gray-700 mb-1">
-                    Full Name <span class="text-red-600">*</span>
+                    Name <span class="text-red-600">*</span>
                 </label>
                 <input type="text"
                        id="name"
