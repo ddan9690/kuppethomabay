@@ -111,6 +111,9 @@
                         <textarea rows="4" x-model="form.comment" maxlength="600"
                             placeholder=""
                             class="w-full bg-neutral-950 border border-neutral-700 text-white p-3 rounded-sm focus:outline-none focus:border-amber-500"></textarea>
+                        <p class="text-xs text-amber-300/90 mt-1.5 leading-relaxed">
+                            Please use professional, factual, and respectful language. This statement forms part of an official petition to be submitted to relevant state and security authorities.
+                        </p>
                     </div>
 
                     {{-- Digital Signature Pad --}}
@@ -150,23 +153,66 @@
             </div>
 
             {{-- Recent Masked Endorsements --}}
+            @php
+                $maskTsc = function ($value) {
+                    $str = preg_replace('/\s+/', '', (string) $value);
+                    $len = strlen($str);
+                    if ($len === 0) {
+                        return '—';
+                    }
+                    if ($len <= 3) {
+                        return substr($str, 0, 1) . str_repeat('*', $len - 1);
+                    }
+                    $keepStart = min(2, $len - 2);
+                    $keepEnd = 2;
+                    $stars = max(1, $len - $keepStart - $keepEnd);
+                    return substr($str, 0, $keepStart) . str_repeat('*', $stars) . substr($str, -$keepEnd);
+                };
+            @endphp
+
             <div class="mt-10 border border-neutral-800 bg-neutral-900/60 p-6 rounded-sm">
                 <h3 class="text-xs uppercase tracking-wider text-neutral-400 font-semibold mb-4">
-                    Recent Verified Petition Submissions
+                    Recent Petition Submissions
                 </h3>
-                <div class="divide-y divide-neutral-800 text-sm">
-                    @forelse ($recentSignatories as $row)
-                        <div class="py-2.5 flex flex-wrap items-center justify-between gap-2">
-                            <div>
-                                <span class="font-semibold text-white">{{ $row->public_name }}</span>
-                            </div>
-                            <div class="text-xs text-neutral-400">
-                                {{ $row->school_level_label }} &middot; {{ optional($row->subCounty)->name }}
-                            </div>
-                        </div>
-                    @empty
-                        {{-- <p class="text-neutral-500 text-sm">No petition submissions recorded yet.</p> --}}
-                    @endforelse
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs divide-y divide-neutral-800">
+                        <thead class="text-[11px] uppercase tracking-wider text-neutral-400">
+                            <tr>
+                                <th class="py-2 pr-3 font-medium whitespace-nowrap">Ref</th>
+                                <th class="py-2 px-3 font-medium whitespace-nowrap">Name</th>
+                                <th class="py-2 px-3 font-medium whitespace-nowrap">TSC No.</th>
+                                <th class="py-2 px-3 font-medium whitespace-nowrap">Sub-County</th>
+                                <th class="py-2 pl-3 font-medium whitespace-nowrap">Level</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-neutral-800/80 text-neutral-300">
+                            @forelse ($recentSignatories->take(15) as $row)
+                                <tr>
+                                    <td class="py-2.5 pr-3 font-mono text-amber-300/90 whitespace-nowrap">
+                                        {{ strtoupper(substr($row->integrity_hash, 0, 12)) }}
+                                    </td>
+                                    <td class="py-2.5 px-3 text-white font-medium whitespace-nowrap">
+                                        {{ $row->public_name ?? $row->full_name }}
+                                    </td>
+                                    <td class="py-2.5 px-3 font-mono text-neutral-300 whitespace-nowrap">
+                                        {{ $maskTsc($row->tsc_number) }}
+                                    </td>
+                                    <td class="py-2.5 px-3 whitespace-nowrap">
+                                        {{ optional($row->subCounty)->name ?? '—' }}
+                                    </td>
+                                    <td class="py-2.5 pl-3 whitespace-nowrap">
+                                        {{ $row->school_level_label }}
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="5" class="py-4 text-neutral-500 text-xs">
+                                        No petition submissions recorded yet.
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
                 </div>
             </div>
 
