@@ -5,9 +5,27 @@
 @section('title', 'Dashboard')
 
 @section('content')
-   
+
     {{-- QUICK ACCESS --}}
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        {{-- Ringa Security Petition Register --}}
+        <a href="{{ route('admin.petitions.ringa.index') }}"
+           class="bg-neutral-900 rounded-lg shadow p-6 hover:shadow-lg transition border-l-4 border-amber-500">
+
+            <h2 class="text-xl font-bold text-white mb-2">
+                Ringa Security Petition
+            </h2>
+
+            {{-- <p class="text-neutral-300">
+                Review teacher petitions for Kabondo Kasipul and Rachuonyo East, verify signatures, and export CSV or PDF dossiers.
+            </p> --}}
+
+            <div class="mt-4 text-amber-400 font-semibold">
+                View petitions submitted on the security situation in Kabondo Kasipul →
+            </div>
+
+        </a>
 
         {{-- KNEC Reimbursements Management --}}
         <a href="{{ route('admin.knec-reimbursements.index') }}"

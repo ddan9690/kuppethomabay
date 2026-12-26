@@ -15,6 +15,7 @@ use App\Http\Controllers\KnecReimbursementApplicationController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\OfficialsController;
 use App\Http\Controllers\PdfDownloadController;
+use App\Http\Controllers\RingaSecurityPetitionController;
 use App\Http\Controllers\SubCountyBbfRepController;
 use App\Http\Controllers\TpdFeedbackController;
 use App\Http\Controllers\YouthfulTeacherController;
@@ -25,6 +26,12 @@ Route::get('/downloads', [HomeController::class, 'downloads'])->name('downloads'
 Route::get('/bec-circulars', [HomeController::class, 'circulars'])->name('circulars');
 Route::get('/petitions-memoranda', [HomeController::class, 'memoranda'])->name('petitions.memoranda');
 Route::get('/documents/{documentUpload}/download', [HomeController::class, 'downloadDocument'])->name('documents.download');
+
+// Ringa / Rachuonyo East & Kabondo Kasipul Security Petition Portal
+Route::get('/petitions/ringa-security', [RingaSecurityPetitionController::class, 'create'])->name('petitions.ringa.create');
+Route::post('/petitions/ringa-security', [RingaSecurityPetitionController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('petitions.ringa.store');
 
 Route::view('/bbf/by-laws-comparison', 'pages.frontend.welfare-reform-brief')->name('bbf.by-laws.comparison');
 Route::view('/teacher-mental-health-awareness', 'pages.frontend.mental-health')->name('mental.health');
@@ -160,7 +167,6 @@ Route::middleware(['auth', 'role:executive|organising-secretary|super-admin'])->
         Route::delete('{news}', [NewsController::class, 'destroy'])->name('admin.news.destroy');
     });
 
-
     Route::prefix('admin/document-uploads')->name('admin.document_uploads.')->middleware(['auth', 'role:executive|organising-secretary|super-admin'])->group(function () {
         Route::get('/', [DocumentUploadController::class, 'index'])->name('index');
         Route::post('/', [DocumentUploadController::class, 'store'])->name('store');
@@ -169,6 +175,12 @@ Route::middleware(['auth', 'role:executive|organising-secretary|super-admin'])->
     });
 
     Route::prefix('admin')->group(function () {
+        // Ringa Security Petition Admin Management & Exports
+        Route::get('/petitions/ringa-security', [RingaSecurityPetitionController::class, 'index'])->name('admin.petitions.ringa.index');
+        Route::get('/petitions/ringa-security/pdf', [RingaSecurityPetitionController::class, 'exportPdf'])->name('admin.petitions.ringa.pdf');
+        Route::get('/petitions/ringa-security/csv', [RingaSecurityPetitionController::class, 'exportCsv'])->name('admin.petitions.ringa.csv');
+        Route::delete('/petitions/ringa-security/{petition}', [RingaSecurityPetitionController::class, 'destroy'])->name('admin.petitions.ringa.destroy');
+
         Route::get('/feedback', [FeedbackController::class, 'index'])->name('feedback.index');
         Route::get('feedback/pdf', [PdfDownloadController::class, 'feedback'])->name('feedback.pdf');
         Route::get('/feedback/{id}', [FeedbackController::class, 'show'])->name('feedback.show');
