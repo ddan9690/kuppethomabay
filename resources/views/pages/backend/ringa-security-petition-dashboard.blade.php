@@ -18,10 +18,6 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <a href="{{ route('admin.petitions.ringa.csv') }}"
-                   class="bg-neutral-900 hover:bg-neutral-800 text-neutral-100 border border-neutral-700 text-xs uppercase tracking-wider px-3.5 py-2 rounded-sm transition">
-                    Export CSV
-                </a>
                 <a href="{{ route('admin.petitions.ringa.pdf', request()->only(['sub_county_id', 'school_level'])) }}"
                    class="bg-white hover:bg-neutral-200 text-neutral-950 font-bold text-xs uppercase tracking-wider px-3.5 py-2 rounded-sm transition">
                     Download PDF Dossier
@@ -100,8 +96,7 @@
                             <th class="px-4 py-3 font-medium whitespace-nowrap">Statement</th>
                             <th class="px-4 py-3 font-medium whitespace-nowrap">TSC No.</th>
                             <th class="px-4 py-3 font-medium whitespace-nowrap">Sub-County</th>
-                            <th class="px-4 py-3 font-medium whitespace-nowrap">School Level</th>
-                            <th class="px-4 py-3 font-medium whitespace-nowrap">Phone</th>
+                            <th class="px-4 py-3 font-medium whitespace-nowrap">School</th>
                             <th class="px-4 py-3 font-medium whitespace-nowrap">Signature</th>
                             <th class="px-4 py-3 font-medium whitespace-nowrap text-right">Action</th>
                         </tr>
@@ -135,9 +130,6 @@
                                     {{ $row->school_level_label }}
                                 </td>
                                 <td class="px-4 py-3.5 whitespace-nowrap">
-                                    {{ $row->phone_number }}
-                                </td>
-                                <td class="px-4 py-3.5 whitespace-nowrap">
                                     @if ($row->signature_base64)
                                         <img src="{{ $row->signature_base64 }}"
                                              alt="Signature of {{ $row->full_name }}"
@@ -161,7 +153,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="10" class="px-4 py-10 text-center text-neutral-400">
+                                <td colspan="9" class="px-4 py-10 text-center text-neutral-400">
                                     No petition entries match the current filter.
                                 </td>
                             </tr>

@@ -43,7 +43,8 @@
                     <div class="border-l-2 border-amber-500 pl-4 py-2 text-neutral-200 bg-neutral-950/80">
                         <p class="font-semibold text-amber-400 text-sm uppercase tracking-wider mb-1.5">Formal Demands</p>
                         <ul class="list-disc list-inside space-y-1 text-sm text-neutral-300">
-                            <li>Concrete measures to guarantee the safety and security of teachers and their families in Kabondo Kasipul.</li>
+                            <li>Concrete measures to guarantee the safety and security of teachers and their families in
+                                Kabondo Kasipul.</li>
                             <li>Expedited investigations, arrests, and prosecutions for all perpetrators.</li>
                             <li>Sustained intelligence-led patrols across Kabondo Kasipul and surrounding residential
                                 corridors.</li>
@@ -70,8 +71,7 @@
 
                         <div>
                             <label class="block text-sm font-medium text-neutral-200 mb-2">TSC Number</label>
-                            <input type="text" x-model="form.tsc_number" required inputmode="numeric"
-                                placeholder=""
+                            <input type="text" x-model="form.tsc_number" required inputmode="numeric" placeholder=""
                                 class="w-full bg-neutral-950 border border-neutral-700 text-white p-3 rounded-sm focus:outline-none focus:border-amber-500">
                         </div>
                     </div>
@@ -89,31 +89,21 @@
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-neutral-200 mb-2">Phone Number</label>
-                            <input type="tel" x-model="form.phone_number" required
-                                placeholder=""
+                            <label class="block text-sm font-medium text-neutral-200 mb-2">School</label>
+                            <select x-model="form.school_level" required
                                 class="w-full bg-neutral-950 border border-neutral-700 text-white p-3 rounded-sm focus:outline-none focus:border-amber-500">
+                                <option value="">-- Select School --</option>
+                                <option value="junior_school">Junior School</option>
+                                <option value="senior_school">Senior School</option>
+                            </select>
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-neutral-200 mb-2">School Level</label>
-                        <select x-model="form.school_level" required
-                            class="w-full bg-neutral-950 border border-neutral-700 text-white p-3 rounded-sm focus:outline-none focus:border-amber-500">
-                            <option value="">-- Select Level --</option>
-                            <option value="junior_school">Junior School</option>
-                            <option value="senior_school">Senior School</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-medium text-neutral-200 mb-2">Statement</label>
-                        <textarea rows="4" x-model="form.comment" maxlength="600"
-                            placeholder=""
+                        <label class="block text-sm font-medium text-neutral-200 mb-2">Statement <span
+                                class="text-neutral-400 font-normal">(Optional)</span></label>
+                        <textarea rows="4" x-model="form.comment" maxlength="600" placeholder=""
                             class="w-full bg-neutral-950 border border-neutral-700 text-white p-3 rounded-sm focus:outline-none focus:border-amber-500"></textarea>
-                        <p class="text-xs text-amber-300/90 mt-1.5 leading-relaxed">
-                            Please use professional, factual, and respectful language. This statement forms part of an official petition to be submitted to relevant state and security authorities.
-                        </p>
                     </div>
 
                     {{-- Digital Signature Pad --}}
@@ -182,7 +172,7 @@
                                 <th class="py-2 px-3 font-medium whitespace-nowrap">Name</th>
                                 <th class="py-2 px-3 font-medium whitespace-nowrap">TSC No.</th>
                                 <th class="py-2 px-3 font-medium whitespace-nowrap">Sub-County</th>
-                                <th class="py-2 pl-3 font-medium whitespace-nowrap">Level</th>
+                                <th class="py-2 pl-3 font-medium whitespace-nowrap">School</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-neutral-800/80 text-neutral-300">
@@ -207,7 +197,7 @@
                             @empty
                                 <tr>
                                     <td colspan="5" class="py-4 text-neutral-500 text-xs">
-                                        No petition submissions recorded yet.
+                                      
                                     </td>
                                 </tr>
                             @endforelse
@@ -229,7 +219,6 @@
                     full_name: '',
                     tsc_number: '',
                     sub_county_id: '',
-                    phone_number: '',
                     school_level: '',
                     comment: '',
                     signature_b64: '',
@@ -286,7 +275,6 @@
                     this.form.full_name = '';
                     this.form.tsc_number = '';
                     this.form.sub_county_id = '';
-                    this.form.phone_number = '';
                     this.form.school_level = '';
                     this.form.comment = '';
                     this.form.signature_b64 = '';
@@ -354,7 +342,8 @@
                                 Swal.fire({
                                     icon: isDuplicate ? 'info' : 'error',
                                     title: isDuplicate ? 'Already Submitted' : 'Unable to Submit',
-                                    text: messages || data.message || 'Please check your details and try again.',
+                                    text: messages || data.message ||
+                                        'Please check your details and try again.',
                                     background: '#171717',
                                     color: '#f5f5f5',
                                 });

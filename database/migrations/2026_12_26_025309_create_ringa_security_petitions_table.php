@@ -13,7 +13,7 @@ return new class extends Migration
             $table->string('full_name');
             $table->string('tsc_number', 20)->unique();
             $table->foreignId('sub_county_id')->constrained('sub_counties')->cascadeOnDelete();
-            $table->string('phone_number', 20);
+            $table->string('phone_number', 20)->nullable();
             $table->enum('school_level', ['junior_school', 'senior_school']);
             $table->text('comment')->nullable();
             $table->string('signature_path')->nullable();

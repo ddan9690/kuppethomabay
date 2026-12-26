@@ -25,7 +25,7 @@ class RingaSecurityPetitionController extends Controller
 
         $recentSignatories = RingaSecurityPetition::with('subCounty')
             ->latest()
-            ->take(12)
+            ->take(15)
             ->get();
 
         return view('pages.frontend.ringa-security-petition', compact(
@@ -46,7 +46,6 @@ class RingaSecurityPetitionController extends Controller
                 Rule::unique('ringa_security_petitions', 'tsc_number'),
             ],
             'sub_county_id' => ['required', 'exists:sub_counties,id'],
-            'phone_number'  => ['required', 'string', 'regex:/^(?:\+254|254|0)[17][0-9]{8}$/'],
             'school_level'  => ['required', Rule::in(['junior_school', 'senior_school'])],
             'comment'       => ['nullable', 'string', 'max:600'],
             'signature_b64' => ['required', 'string'],
@@ -54,7 +53,6 @@ class RingaSecurityPetitionController extends Controller
         ], [
             'tsc_number.unique'      => 'It seems you have already submitted your petition.',
             'tsc_number.regex'       => 'Enter a valid TSC number (5 to 10 digits).',
-            'phone_number.regex'     => 'Enter a valid Kenyan mobile number (e.g., 07XXXXXXXX or 01XXXXXXXX).',
             'signature_b64.required' => 'Please draw your signature on the pad before submitting.',
             'consent_given.accepted' => 'You must affirm the declaration to sign.',
         ]);
@@ -86,7 +84,7 @@ class RingaSecurityPetitionController extends Controller
                 'full_name'      => $fullName,
                 'tsc_number'     => $tscNumber,
                 'sub_county_id'  => $validated['sub_county_id'],
-                'phone_number'   => trim($validated['phone_number']),
+                'phone_number'   => null,
                 'school_level'   => $validated['school_level'],
                 'comment'        => isset($validated['comment']) ? trim($validated['comment']) : null,
                 'signature_path' => $fileName,
@@ -222,7 +220,6 @@ class RingaSecurityPetitionController extends Controller
                 'Ref',
                 'Full Name',
                 'TSC Number',
-                'Phone Number',
                 'Sub-County',
                 'School Level',
                 'Statement',
@@ -240,7 +237,6 @@ class RingaSecurityPetitionController extends Controller
                             strtoupper(substr($row->integrity_hash, 0, 12)),
                             $row->full_name,
                             $row->tsc_number,
-                            $row->phone_number,
                             optional($row->subCounty)->name,
                             $row->school_level_label,
                             $row->comment,

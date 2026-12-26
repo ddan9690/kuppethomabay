@@ -166,21 +166,6 @@
             $stars = max(1, $len - $keepStart - $keepEnd);
             return substr($str, 0, $keepStart) . str_repeat('*', $stars) . substr($str, -$keepEnd);
         };
-
-        $maskPhone = function ($value) {
-            $str = preg_replace('/\s+/', '', (string) $value);
-            $len = strlen($str);
-            if ($len === 0) {
-                return '—';
-            }
-            if ($len <= 4) {
-                return str_repeat('*', $len);
-            }
-            $keepStart = min(4, $len - 2);
-            $keepEnd = 2;
-            $stars = max(1, $len - $keepStart - $keepEnd);
-            return substr($str, 0, $keepStart) . str_repeat('*', $stars) . substr($str, -$keepEnd);
-        };
     @endphp
 
     {{-- Official Letterhead --}}
@@ -220,15 +205,13 @@
     <table class="register-table">
         <thead>
             <tr>
-                <th style="width: 3%;">#</th>
-                <th style="width: 11%;">Ref</th>
-                <th style="width: 17%;">Petitioner</th>
-                <th style="width: 9%;">TSC No.</th>
-                <th style="width: 10%;">Sub-County</th>
-                <th style="width: 9%;">Level</th>
-                <th style="width: 10%;">Phone</th>
-                <th style="width: 21%;">Statement</th>
-                <th style="width: 10%;">Signature</th>
+                <th style="width: 4%;">#</th>
+                <th style="width: 14%;">Ref</th>
+                <th style="width: 26%;">Petitioner</th>
+                <th style="width: 13%;">TSC No.</th>
+                <th style="width: 16%;">Sub-County</th>
+                <th style="width: 13%;">Level</th>
+                <th style="width: 14%;">Signature</th>
             </tr>
         </thead>
         <tbody>
@@ -240,8 +223,6 @@
                     <td>{{ $maskTsc($row->tsc_number) }}</td>
                     <td>{{ optional($row->subCounty)->name ?? 'N/A' }}</td>
                     <td>{{ $row->school_level_label }}</td>
-                    <td>{{ $maskPhone($row->phone_number) }}</td>
-                    <td>{{ $row->comment ?: '—' }}</td>
                     <td>
                         @if (!empty($row->signature_data_uri))
                             <img src="{{ $row->signature_data_uri }}" alt="Signature" class="sig-img">
@@ -252,7 +233,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="9" style="text-align: center; padding: 14px;">No petition records found for the selected filters.</td>
+                    <td colspan="7" style="text-align: center; padding: 14px;">No petition records found for the selected filters.</td>
                 </tr>
             @endforelse
         </tbody>
